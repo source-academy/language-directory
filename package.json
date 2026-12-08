@@ -5,7 +5,7 @@
     "node": ">=24"
   },
   "version": "0.0.41",
-  "description": "A directory for languages supported by Source Academy.",
+  "description": "A directory for the languages and the plugins supported by Source Academy.",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "start": "rollup -cw --watch.onEnd='yarn make-json' & http-server ./dist -p8125 -c-1 --cors &",
-    "make-json": "node ./scripts/make-json.js > dist/directory.json",
+    "make-json": "node ./scripts/make-json.js",
+    "test": "node --test \"test/*.test.js\"",
     "prepack": "yarn build",
     "prepare": "husky"
   },
