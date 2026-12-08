@@ -5,5 +5,5 @@ import { writeFileSync } from "node:fs";
 import { languages } from "../dist/languages.js";
 import { plugins } from "../dist/plugins.js";
 
-writeFileSync(new URL("../dist/directory.json", import.meta.url), JSON.stringify(languages));
-writeFileSync(new URL("../dist/plugins.json", import.meta.url), JSON.stringify(plugins));
+writeFileSync(new URL("../dist/directory.json", import.meta.url), JSON.stringify(languages) + "\n");
+writeFileSync(new URL("../dist/plugins.json", import.meta.url), JSON.stringify(plugins) + "\n");
