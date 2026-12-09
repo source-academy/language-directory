@@ -1,11 +1,11 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
 
-const source1Default: IEvaluatorDefinition = {
+const source1Js2js: IEvaluatorDefinition = {
     id: "source1Default",
-    name: "Default",
+    name: "js2js",
     path: "https://source-academy.github.io/js-slang/SourceEvaluator1.js",
     capabilities: [],
-    welcome: `You have chosen the **Default** evaluator for JavaScript §1, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
+    welcome: `You have chosen the **js2js** evaluator for JavaScript §1, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
 };
 
 const source1Stepper: IEvaluatorDefinition = {
@@ -23,7 +23,7 @@ export const source1Language: ILanguageDefinition = {
     documentation: { languageUrl: "https://docs.sourceacademy.org/javascript/javascript_1/" },
     editorConfig: { aceMode: "javascript" },
     evaluators: [
-        source1Default,
+        source1Js2js,
         source1Stepper
     ],
     defaultProgram: "// Type your program in here!\n\n",
