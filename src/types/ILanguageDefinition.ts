@@ -1,5 +1,17 @@
 import { IEvaluatorDefinition } from "./IEvaluatorDefinition";
 
+interface IEditorConfig {
+    /**
+     * The id of an [Ace](https://ace.c9.io) mode (e.g. `"python"`, `"javascript"`) that the editor
+     * highlights the language with until the selected evaluator has loaded and sent its own mode
+     * (and for an evaluator that sends none, for good). The frontend loads Ace's modes on demand by
+     * id, so any of Ace's stock modes can be named. Without it, the editor shows plain text until
+     * the evaluator's mode arrives.
+     */
+    readonly aceMode?: string;
+    readonly [key: string]: unknown;
+}
+
 interface ILanguageDefinition {
     /** The language's identifier. */
     readonly id: string;
@@ -11,8 +23,7 @@ interface ILanguageDefinition {
     readonly evaluators: IEvaluatorDefinition[];
 
     /** Editor configuration. WIP. */
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    readonly editorConfig?: any;
+    readonly editorConfig?: IEditorConfig;
 
     /** Textbook configuration for this language. */
     readonly textbook?: {
@@ -20,15 +31,27 @@ interface ILanguageDefinition {
         readonly url: string;
         /** Display name for the textbook (e.g. "SICPy", "SICP JS"). */
         readonly name: string;
+        /** Path of the textbook in the frontend, without a trailing slash (e.g. "/sicpy", "/sicpjs"). */
+        readonly route: string;
         /** URL of the textbook's title/cover image. */
         readonly titleImageUrl?: string;
+        /**
+         * The chapters of the textbook (as the textbook numbers them, e.g. `"3"` for chapter 3) that are
+         * written in this language: a snippet in one of them runs in this language. At most one language
+         * of a textbook (the same `route`) names a given chapter, and a language that is not the
+         * language of any chapter (for example an extension of one) leaves this out. A chapter that
+         * brings no language features of its own is listed with the language it uses (chapter 5 of the
+         * SICP textbooks, with chapter 4's). Look up the language of a chapter with
+         * `getLanguageOfTextbookChapter`.
+         */
+        readonly chapters?: readonly string[];
     };
 
     /** Documentation shown in the frontend's Documentation tab for this language. */
     readonly documentation?: {
-        /** URL of the language's documentation. The frontend falls back to its generic documentation page when omitted. */
-        readonly languageUrl?: string;
-        /** URL of the modules documentation for this language. The frontend falls back to its default modules documentation when omitted. */
+        /** URL of the language's documentation. */
+        readonly languageUrl: string;
+        /** URL of the modules documentation for this language. The frontend shows no modules page when omitted. */
         readonly modulesUrl?: string;
     };
 
@@ -45,4 +68,4 @@ interface ILanguageDefinition {
     readonly defaultProgram?: string;
 }
 
-export type { ILanguageDefinition };
+export type { IEditorConfig, ILanguageDefinition };

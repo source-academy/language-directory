@@ -1,8 +1,11 @@
 {
   "name": "language-directory",
   "packageManager": "yarn@4.6.0",
-  "version": "0.0.30",
-  "description": "A directory for languages supported by Source Academy.",
+  "engines": {
+    "node": ">=24"
+  },
+  "version": "0.0.41",
+  "description": "A directory for the languages and the plugins supported by Source Academy.",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
@@ -10,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "start": "rollup -cw --watch.onEnd='yarn make-json' & http-server ./dist -p8125 -c-1 --cors &",
-    "make-json": "node ./scripts/make-json.js > dist/directory.json",
+    "make-json": "node ./scripts/make-json.js",
+    "test": "node --test \"test/*.test.js\"",
     "prepack": "yarn build",
     "prepare": "husky"
   },
@@ -19,7 +23,7 @@
     "url": "git+https://github.com/source-academy/language-directory.git"
   },
   "author": "tsammeow",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "files": [
     "dist"
   ],

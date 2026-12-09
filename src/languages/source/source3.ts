@@ -1,11 +1,11 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
 
-const source3Default: IEvaluatorDefinition = {
+const source3Js2js: IEvaluatorDefinition = {
     id: "source3Default",
-    name: "Default",
+    name: "js2js",
     path: "https://source-academy.github.io/js-slang/SourceEvaluator3.js",
     capabilities: [],
-    welcome: `You have chosen the **Default** evaluator for JavaScript §3, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
+    welcome: `You have chosen the **js2js** evaluator for JavaScript §3, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
 };
 
 const source3Cse: IEvaluatorDefinition = {
@@ -13,16 +13,18 @@ const source3Cse: IEvaluatorDefinition = {
     name: "CSE machine",
     path: "https://source-academy.github.io/js-slang/SourceCseEvaluator3.js",
     capabilities: [EvaluatorCapability.CSE],
+    plugin: "cse-machine",
     welcome: `You have chosen the **CSE machine** evaluator for JavaScript §3, which runs your program step by step so the Control, Stash and Environment can be visualised.`
 };
 
 export const source3Language: ILanguageDefinition = {
     id: "source3",
     name: "JavaScript §3",
-    textbook: { url: "https://sicp.sourceacademy.org/json/", name: "SICP JS", titleImageUrl: "https://source-academy.github.io/sicp/sicpjs.png" },
+    textbook: { url: "https://sicp.sourceacademy.org/json/", name: "SICP JS", route: "/sicpjs", titleImageUrl: "https://source-academy.github.io/sicp/sicpjs.png", chapters: ["3"] },
     documentation: { languageUrl: "https://docs.sourceacademy.org/javascript/javascript_3/" },
+    editorConfig: { aceMode: "javascript" },
     evaluators: [
-        source3Default,
+        source3Js2js,
         source3Cse
     ],
     defaultProgram: "// Type your program in here!\n\n",
