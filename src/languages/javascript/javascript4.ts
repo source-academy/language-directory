@@ -1,15 +1,16 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
+import { javascriptRoomScript } from "./roomScript";
 
-const source4Default: IEvaluatorDefinition = {
-    id: "source4Default",
-    name: "Default",
+const javascript4Js2js: IEvaluatorDefinition = {
+    id: "javascript4Default",
+    name: "js2js",
     path: "https://source-academy.github.io/js-slang/SourceEvaluator4.js",
     capabilities: [],
-    welcome: `You have chosen the **Default** evaluator for JavaScript §4, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
+    welcome: `You have chosen the **js2js** evaluator for JavaScript §4, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
 };
 
-const source4Cse: IEvaluatorDefinition = {
-    id: "source4Cse",
+const javascript4Cse: IEvaluatorDefinition = {
+    id: "javascript4Cse",
     name: "CSE machine",
     path: "https://source-academy.github.io/js-slang/SourceCseEvaluator4.js",
     capabilities: [EvaluatorCapability.CSE],
@@ -17,16 +18,18 @@ const source4Cse: IEvaluatorDefinition = {
     welcome: `You have chosen the **CSE machine** evaluator for JavaScript §4, which runs your program step by step so the Control, Stash and Environment can be visualised.`
 };
 
-export const source4Language: ILanguageDefinition = {
-    id: "source4",
+export const javascript4Language: ILanguageDefinition = {
+    id: "javascript4",
+    legacyIds: ["source4"],
     name: "JavaScript §4",
     textbook: { url: "https://sicp.sourceacademy.org/json/", name: "SICP JS", route: "/sicpjs", titleImageUrl: "https://source-academy.github.io/sicp/sicpjs.png", chapters: ["4", "5"] },
     documentation: { languageUrl: "https://docs.sourceacademy.org/javascript/javascript_4/" },
     editorConfig: { aceMode: "javascript" },
     evaluators: [
-        source4Default,
-        source4Cse
+        javascript4Js2js,
+        javascript4Cse
     ],
+    roomScript: javascriptRoomScript,
     defaultProgram: "// Type your program in here!\n\n",
     welcome: `Welcome to the Source Academy playground!
 

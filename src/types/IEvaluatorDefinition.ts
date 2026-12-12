@@ -14,10 +14,10 @@ interface IEvaluatorDefinition {
     readonly capabilities: EvaluatorCapability[];
 
     /**
-     * The id, in the plugin directory, of the web plugin that presents what this evaluator computes
+     * The id, in the `plugins` of this directory, of the web plugin that presents what this evaluator computes
      * (for example `"stepper"`: the steps of a program), in a side-content tab of its own. Such an
      * evaluator is not for running a program in the editor: it is hidden from the evaluator dropdown,
-     * and a host selects it when the user opens the plugin's tab (the plugin directory describes the
+     * and a host selects it when the user opens the plugin's tab (the plugin's entry describes the
      * tab: its id, label, icon and behaviour) and deselects it when they leave it. A language offers
      * the tab iff one of its evaluators names the plugin.
      *

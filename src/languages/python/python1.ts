@@ -1,4 +1,5 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
+import { pythonRoomScript } from "./roomScript";
 
 const python1Py2js: IEvaluatorDefinition = {
     id: "python1Py2js",
@@ -57,6 +58,7 @@ export const python1Language: ILanguageDefinition = {
     // the exports-transfer structure they pass between files.
     foldersEnabled: false,
     defaultFileExtension: "py",
+    roomScript: pythonRoomScript,
     defaultProgram: "# Type your program in here!\n\n",
     welcome: `Welcome to the Source Academy playground!
 
