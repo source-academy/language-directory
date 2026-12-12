@@ -1,4 +1,5 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
+import { pythonRoomScript } from "./roomScript";
 
 const python4Py2js: IEvaluatorDefinition = {
     id: "python4Py2js",
@@ -64,6 +65,7 @@ export const python4Language: ILanguageDefinition = {
         python4EStepper,
     ],
     defaultFileExtension: "py",
+    roomScript: pythonRoomScript,
     defaultProgram: "# Type your program in here!\n\n",
     welcome: `Welcome to the Source Academy playground!
 

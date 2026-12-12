@@ -1,4 +1,5 @@
 import { IEvaluatorDefinition } from "./IEvaluatorDefinition";
+import { IRoomScriptDefinition } from "./IRoomScriptDefinition";
 
 interface IEditorConfig {
     /**
@@ -70,6 +71,13 @@ interface ILanguageDefinition {
 
     /** File extension (without the leading dot) this language's files use — what the Playground names its default single-file entrypoint tab/file (e.g. "program.py") when none exists yet, and what a newly-created file in folder mode should default to. Defaults to `"js"` when omitted, matching every language predating this field. */
     readonly defaultFileExtension?: string;
+
+    /**
+     * How the language runs the room scripts of the game. A language without it cannot. The room
+     * runs in the first of the language's `evaluators`, as everything else does by default, so that
+     * evaluator must be able to run room scripts.
+     */
+    readonly roomScript?: IRoomScriptDefinition;
 
     /** Default program to be used in the editor for this language */
     readonly defaultProgram?: string;

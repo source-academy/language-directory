@@ -103,3 +103,36 @@ describe("the legacy language ids", () => {
         assert.equal(findLanguage(languages, "source5"), undefined);
     });
 });
+
+describe("the room scripts", () => {
+    const roomLanguages = languages.filter(language => language.roomScript !== undefined);
+
+    test("some languages do have room scripts (so that the checks below are not vacuous)", () => {
+        assert.ok(roomLanguages.length > 0);
+    });
+
+    test("the first evaluator of a language with room scripts is a plain one, as the room runs in it", () => {
+        for (const { id, evaluators } of roomLanguages) {
+            assert.deepEqual(evaluators[0].capabilities, [], id);
+            assert.equal(evaluators[0].plugin, undefined, id);
+        }
+    });
+
+    test("the registration names the function, and the prologue is one line", () => {
+        for (const { id, roomScript } of roomLanguages) {
+            assert.ok(roomScript.registration.includes("{name}"), id);
+            assert.ok(!roomScript.prologue.includes("\n"), id);
+        }
+    });
+
+    test("the declarations are patterns with a group for the name, and find the functions of the default program", () => {
+        for (const { id, roomScript } of roomLanguages) {
+            const patterns = roomScript.declarations.map(pattern => new RegExp(pattern));
+            const found = roomScript.defaultProgram
+                .split("\n")
+                .flatMap(line => patterns.map(pattern => line.match(pattern)?.[1]))
+                .filter(name => name !== undefined);
+            assert.deepEqual(["preload", "create", "update"].filter(name => !found.includes(name)), [], id);
+        }
+    });
+});

@@ -1,4 +1,5 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
+import { javascriptRoomScript } from "./roomScript";
 
 const javascript1Js2js: IEvaluatorDefinition = {
     id: "javascript1Default",
@@ -27,6 +28,7 @@ export const javascript1Language: ILanguageDefinition = {
         javascript1Js2js,
         javascript1Stepper
     ],
+    roomScript: javascriptRoomScript,
     defaultProgram: "// Type your program in here!\n\n",
     welcome: `Welcome to the Source Academy playground!
 
