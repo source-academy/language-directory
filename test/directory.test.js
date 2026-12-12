@@ -125,12 +125,22 @@ describe("the room scripts", () => {
         }
     });
 
-    // What the frontend does: blank the comments, keeping the line breaks, then look at each line.
-    const declaredNames = ({ comments, declarations }, program) => {
-        const blanked = program.replace(new RegExp(comments.join("|"), "g"), match => match.replace(/[^\n]/g, " "));
+    // What the frontend does: blank what is not code, keeping the line breaks, then look at the
+    // lines that are top-level.
+    const declaredNames = ({ nonCode, nesting, declarations }, program) => {
+        const blanked = program.replace(new RegExp(nonCode.join("|"), "g"), match => match.replace(/[^\n]/g, " "));
         const patterns = declarations.map(pattern => new RegExp(pattern));
-        return blanked.split("\n").flatMap(line => patterns.map(pattern => line.match(pattern)?.[1])).filter(name => name !== undefined);
+        const names = [];
+        let depth = 0;
+        for (const line of blanked.split("\n")) {
+            if (nesting === "indentation" || depth === 0) {
+                names.push(...patterns.map(pattern => line.match(pattern)?.[1]).filter(name => name !== undefined));
+            }
+            depth += (line.match(/{/g) ?? []).length - (line.match(/}/g) ?? []).length;
+        }
+        return names;
     };
+    const roomScriptOf = id => languages.find(language => language.id === id).roomScript;
 
     test("the patterns find the functions of the default program", () => {
         for (const { id, roomScript } of roomLanguages) {
@@ -140,13 +150,35 @@ describe("the room scripts", () => {
     });
 
     test("a function that is commented out is not found", () => {
-        const commented = {
-            javascript1: "/*\nfunction update() {}\n*/\n// function create() {}\nfunction preload() {}\n",
-            python1: '"""\ndef update():\n    pass\n"""\n# def create():\nprint(1)\ndef preload():\n    pass\n',
-        };
-        for (const [id, program] of Object.entries(commented)) {
-            const { roomScript } = languages.find(language => language.id === id);
-            assert.deepEqual(declaredNames(roomScript, program), ["preload"], id);
-        }
+        assert.deepEqual(
+            declaredNames(roomScriptOf("javascript1"), "/*\nfunction update() {}\n*/\n// function create() {}\nfunction preload() {}\n"),
+            ["preload"],
+        );
+        assert.deepEqual(
+            declaredNames(roomScriptOf("python1"), '"""\ndef update():\n    pass\n"""\n# def create():\nprint(1)\ndef preload():\n    pass\n'),
+            ["preload"],
+        );
+    });
+
+    test("a comment mark inside a string does not hide the code after it", () => {
+        assert.deepEqual(
+            declaredNames(roomScriptOf("javascript1"), 'const open = "/*";\nfunction create() {}\nconst close = "*/";\n'),
+            ["open", "create", "close"],
+        );
+        assert.deepEqual(
+            declaredNames(roomScriptOf("python1"), `x = "'''"\ndef create():\n    pass\ny = "'''"\n`),
+            ["x", "create", "y"],
+        );
+    });
+
+    test("JavaScript finds a top-level function whatever the whitespace, and not a nested one", () => {
+        const js = roomScriptOf("javascript1");
+        assert.deepEqual(declaredNames(js, "  function create() {}\n"), ["create"]);
+        assert.deepEqual(declaredNames(js, "/* set up the room */ function create() {}\n"), ["create"]);
+        assert.deepEqual(declaredNames(js, "function helper() {\n  function update() {}\n}\nfunction create() {}\n"), ["helper", "create"]);
+    });
+
+    test("Python finds a function in the first column only", () => {
+        assert.deepEqual(declaredNames(roomScriptOf("python1"), "def create():\n    def update():\n        pass\n"), ["create"]);
     });
 });

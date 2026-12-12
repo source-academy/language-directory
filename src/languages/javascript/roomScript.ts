@@ -3,8 +3,15 @@ import { IRoomScriptDefinition } from "../../types";
 export const javascriptRoomScript: IRoomScriptDefinition = {
     prologue: "import { register_room_script as __register_room_script__ } from 'game';",
     registration: "__register_room_script__('{name}', {name});",
-    comments: ["/\\*[\\s\\S]*?\\*/", "//[^\\n]*"],
-    declarations: ["^function\\s+(\\w+)", "^(?:const|let|var)\\s+(\\w+)"],
+    nonCode: [
+        "/\\*[\\s\\S]*?\\*/",
+        "//[^\\n]*",
+        "\"(?:[^\"\\\\\\n]|\\\\.)*\"",
+        "'(?:[^'\\\\\\n]|\\\\.)*'",
+        "`(?:[^`\\\\]|\\\\.)*`",
+    ],
+    nesting: "braces",
+    declarations: ["^\\s*function\\s+(\\w+)", "^\\s*(?:const|let|var)\\s+(\\w+)"],
     defaultProgram: `import { prepend_remote_url, get_screen_width, get_screen_height, load_image, create_image, create_text, create_config, create_rect, add, set_display_size, set_alpha, set_origin } from 'game';
 
 function preload() {
