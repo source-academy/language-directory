@@ -125,14 +125,28 @@ describe("the room scripts", () => {
         }
     });
 
-    test("the declarations are patterns with a group for the name, and find the functions of the default program", () => {
+    // What the frontend does: blank the comments, keeping the line breaks, then look at each line.
+    const declaredNames = ({ comments, declarations }, program) => {
+        const blanked = program.replace(new RegExp(comments.join("|"), "g"), match => match.replace(/[^\n]/g, " "));
+        const patterns = declarations.map(pattern => new RegExp(pattern));
+        return blanked.split("\n").flatMap(line => patterns.map(pattern => line.match(pattern)?.[1])).filter(name => name !== undefined);
+    };
+
+    test("the patterns find the functions of the default program", () => {
         for (const { id, roomScript } of roomLanguages) {
-            const patterns = roomScript.declarations.map(pattern => new RegExp(pattern));
-            const found = roomScript.defaultProgram
-                .split("\n")
-                .flatMap(line => patterns.map(pattern => line.match(pattern)?.[1]))
-                .filter(name => name !== undefined);
+            const found = declaredNames(roomScript, roomScript.defaultProgram);
             assert.deepEqual(["preload", "create", "update"].filter(name => !found.includes(name)), [], id);
+        }
+    });
+
+    test("a function that is commented out is not found", () => {
+        const commented = {
+            javascript1: "/*\nfunction update() {}\n*/\n// function create() {}\nfunction preload() {}\n",
+            python1: '"""\ndef update():\n    pass\n"""\n# def create():\nprint(1)\ndef preload():\n    pass\n',
+        };
+        for (const [id, program] of Object.entries(commented)) {
+            const { roomScript } = languages.find(language => language.id === id);
+            assert.deepEqual(declaredNames(roomScript, program), ["preload"], id);
         }
     });
 });
