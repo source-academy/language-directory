@@ -51,12 +51,17 @@ Language definitions should follow the `ILanguageDefinition` interface.
 Languages consist of an ID, a name, an array of evaluators capable of running the given language,
 and optional settings such as an editor configuration, a textbook, and documentation links.
 
+A language that was renamed lists its former ids in `legacyIds`. This is legacy support: links and
+saved data from before the rename still name the language by the old id, and `findLanguage(languages,
+id)` finds the language by its id or by a legacy id. Nothing new should use a legacy id. The
+JavaScript languages were called `source1` to `source4`.
+
 The optional `textbook` field makes the frontend offer a textbook button for the language: `name` is
 the label, `route` the textbook's path in the frontend (e.g. `/sicpy`), `url` the base URL of its
 content, and `titleImageUrl` its cover image. A language without a `textbook` has no textbook button.
 
 `textbook.chapters` lists the chapters of the book (as it numbers them) that are written in this
-language, so that a snippet in a chapter runs in the right language: `source3` has `["3"]` of
+language, so that a snippet in a chapter runs in the right language: `javascript3` has `["3"]` of
 `/sicpjs`, `python2` has `["2"]` of `/sicpy`. At most one language of a book names a chapter, and a
 language that is not the language of a chapter (such as Python §4 Typed, an extension of §4) leaves
 the field out. `getLanguageOfTextbookChapter(languages, route, chapter)` finds the language of a

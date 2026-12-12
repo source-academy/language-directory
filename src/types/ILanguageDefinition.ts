@@ -16,6 +16,13 @@ interface ILanguageDefinition {
     /** The language's identifier. */
     readonly id: string;
 
+    /**
+     * Legacy: the ids that the language had before `id`. Links and saved data made before the
+     * rename name the language by one of these; `findLanguage` resolves them. Nothing new should
+     * use a legacy id.
+     */
+    readonly legacyIds?: readonly string[];
+
     /** The name of the language. */
     readonly name: string;
 

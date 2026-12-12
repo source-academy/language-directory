@@ -7,6 +7,7 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { languages } from "../dist/languages.js";
 import { plugins } from "../dist/plugins.js";
+import { findLanguage } from "../dist/util.js";
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), "../dist");
 const duplicates = ids => ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -37,6 +38,13 @@ describe("the identifiers", () => {
 
     test("language ids are unique", () => {
         assert.deepEqual(duplicates(languages.map(language => language.id)), []);
+    });
+
+    test("a legacy language id is not the id of any language, and belongs to one language", () => {
+        const ids = new Set(languages.map(language => language.id));
+        const legacy = languages.flatMap(language => language.legacyIds ?? []);
+        assert.deepEqual(legacy.filter(id => ids.has(id)), []);
+        assert.deepEqual(duplicates(legacy), []);
     });
 
     test("evaluator ids are unique within a language", () => {
@@ -80,5 +88,18 @@ describe("the entry points", () => {
         const body = text("languages.js");
         const leaked = plugins.flatMap(plugin => Object.values(plugin.resolutions)).filter(url => body.includes(url));
         assert.deepEqual(leaked, []);
+    });
+});
+
+describe("the legacy language ids", () => {
+    test("the ids of the languages that were called source resolve to the javascript languages", () => {
+        for (const chapter of [1, 2, 3, 4]) {
+            assert.equal(findLanguage(languages, `source${chapter}`)?.id, `javascript${chapter}`);
+            assert.equal(findLanguage(languages, `javascript${chapter}`)?.id, `javascript${chapter}`);
+        }
+    });
+
+    test("an unknown id resolves to nothing", () => {
+        assert.equal(findLanguage(languages, "source5"), undefined);
     });
 });
