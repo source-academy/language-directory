@@ -3,9 +3,15 @@ import typescript from "@rollup/plugin-typescript";
 
 export default {
     plugins: [typescript()],
-    input: ["src/index.ts", "src/languages.ts", "src/util.ts"],
+    input: ["src/index.ts", "src/languages.ts", "src/plugins.ts", "src/util.ts"],
     output: {
-        plugins: [terser()],
+        plugins: [terser({
+            module: true,
+            ecma: 2015,
+            format: {
+                preserve_annotations: true
+            }
+        })],
         dir: "dist",
         format: "es",
         sourcemap: true,

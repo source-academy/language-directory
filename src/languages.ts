@@ -1,14 +1,14 @@
 import { javaLanguage } from "./languages/java";
+import { javascriptLanguage } from "./languages/javascript";
 import { ocamlLanguage } from "./languages/ocaml";
 import { pythonLanguage } from "./languages/python";
-import { sourceLanguage } from "./languages/source";
 import { schemeLanguage } from "./languages/scheme";
 import { ILanguageDefinition } from "./types";
 import { generateLanguageMap } from "./util";
 
 export const languages: ILanguageDefinition[] = [
     ...pythonLanguage,
-    ...sourceLanguage,
+    ...javascriptLanguage,
     schemeLanguage,
     javaLanguage,
     ocamlLanguage,
