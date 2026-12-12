@@ -1,30 +1,31 @@
 import { EvaluatorCapability, IEvaluatorDefinition, ILanguageDefinition } from "../../types";
 
-const source1Js2js: IEvaluatorDefinition = {
-    id: "source1Default",
+const javascript1Js2js: IEvaluatorDefinition = {
+    id: "javascript1Default",
     name: "js2js",
     path: "https://source-academy.github.io/js-slang/SourceEvaluator1.js",
     capabilities: [],
     welcome: `You have chosen the **js2js** evaluator for JavaScript §1, which compiles your program to JavaScript and runs it on the browser's own JavaScript engine.`
 };
 
-const source1Stepper: IEvaluatorDefinition = {
-    id: "source1Stepper",
+const javascript1Stepper: IEvaluatorDefinition = {
+    id: "javascript1Stepper",
     name: "Stepper",
     path: "https://source-academy.github.io/js-slang/SourceStepperEvaluator1.js",
     capabilities: [EvaluatorCapability.STEPPER],
     plugin: "stepper",
 };
 
-export const source1Language: ILanguageDefinition = {
-    id: "source1",
+export const javascript1Language: ILanguageDefinition = {
+    id: "javascript1",
+    legacyIds: ["source1"],
     name: "JavaScript §1",
     textbook: { url: "https://sicp.sourceacademy.org/json/", name: "SICP JS", route: "/sicpjs", titleImageUrl: "https://source-academy.github.io/sicp/sicpjs.png", chapters: ["1"] },
     documentation: { languageUrl: "https://docs.sourceacademy.org/javascript/javascript_1/" },
     editorConfig: { aceMode: "javascript" },
     evaluators: [
-        source1Js2js,
-        source1Stepper
+        javascript1Js2js,
+        javascript1Stepper
     ],
     defaultProgram: "// Type your program in here!\n\n",
     welcome: `Welcome to the Source Academy playground!

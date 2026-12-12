@@ -15,6 +15,20 @@ export function getLanguageDefinition(languageMap: Map<string, ILanguageDefiniti
 }
 
 /**
+ * Legacy: find a language by its id, or by one of its `legacyIds`, for a link or saved data that was
+ * made before the language was renamed. Use `getLanguageDefinition` for an id that is current.
+ * @param languages The languages of the directory.
+ * @param languageId The current or a legacy ID of the language.
+ * @returns The language, or undefined if no language has that id.
+ */
+export function findLanguage(languages: readonly ILanguageDefinition[], languageId: string) {
+    return (
+        languages.find(language => language.id === languageId) ??
+        languages.find(language => language.legacyIds?.includes(languageId))
+    );
+}
+
+/**
  * Retrieve by ID a definition for an evaluator from a language definition.
  * @param language The language definition to get the evaluator definition from.
  * @param evaluatorId The ID of the evaluator to get the definition of.
