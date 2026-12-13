@@ -26,18 +26,18 @@ interface IRoomScriptDefinition {
     readonly nonCode: readonly string[];
 
     /**
-     * What makes a declaration top-level: `"braces"` (the program is a sequence of declarations,
-     * and a line is top-level where no brace is open: the frontend counts the braces of the lines
-     * before it, after the non-code is blanked) or `"indentation"` (a declaration is top-level when
-     * it starts in the first column).
+     * What makes a declaration top-level: `"braces"` (the program is a sequence of statements and
+     * declarations: what is inside braces is dropped, after the non-code is blanked, and a closing
+     * brace, a semicolon or a line break ends a segment, so several declarations can share a line)
+     * or `"indentation"` (a declaration is top-level when it starts in the first column of a line,
+     * or follows a semicolon on such a line).
      */
     readonly nesting: "braces" | "indentation";
 
     /**
-     * Regular expressions that find the name of a function declared on a line of the program
-     * (without flags; capture group 1 is the name). The frontend matches the lines that are
-     * top-level, as `nesting` says, after the non-code is blanked. With `"indentation"` the
-     * patterns start at the first column; with `"braces"` they may allow leading whitespace.
+     * Regular expressions that find the name of a function declared in a top-level segment of the
+     * program (without flags; capture group 1 is the name), after the non-code is blanked. A
+     * pattern is matched against the start of a segment, which may begin with whitespace.
      */
     readonly declarations: readonly string[];
 

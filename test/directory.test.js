@@ -125,20 +125,34 @@ describe("the room scripts", () => {
         }
     });
 
-    // What the frontend does: blank what is not code, keeping the line breaks, then look at the
-    // lines that are top-level.
+    // What the frontend does: blank what is not code, keeping the line breaks, keep the top-level
+    // segments, and match the patterns against each segment.
+    const topLevelSegments = (code, nesting) => {
+        if (nesting === "indentation") {
+            return code.split("\n").flatMap(line => (/^\s/.test(line) ? [] : line.split(";").map((part, i) => (i === 0 ? part : part.trimStart()))));
+        }
+        let depth = 0;
+        let top = "";
+        for (const char of code) {
+            if (char === "{") {
+                depth += 1;
+            } else if (char === "}") {
+                depth = Math.max(0, depth - 1);
+                if (depth === 0) {
+                    top += ";";
+                }
+            } else if (depth === 0) {
+                top += char;
+            }
+        }
+        return top.split(/[;\n]/);
+    };
     const declaredNames = ({ nonCode, nesting, declarations }, program) => {
         const blanked = program.replace(new RegExp(nonCode.join("|"), "g"), match => match.replace(/[^\n]/g, " "));
         const patterns = declarations.map(pattern => new RegExp(pattern));
-        const names = [];
-        let depth = 0;
-        for (const line of blanked.split("\n")) {
-            if (nesting === "indentation" || depth === 0) {
-                names.push(...patterns.map(pattern => line.match(pattern)?.[1]).filter(name => name !== undefined));
-            }
-            depth += (line.match(/{/g) ?? []).length - (line.match(/}/g) ?? []).length;
-        }
-        return names;
+        return topLevelSegments(blanked, nesting).flatMap(segment =>
+            patterns.map(pattern => segment.match(pattern)?.[1]).filter(name => name !== undefined),
+        );
     };
     const roomScriptOf = id => languages.find(language => language.id === id).roomScript;
 
@@ -176,6 +190,14 @@ describe("the room scripts", () => {
         assert.deepEqual(declaredNames(js, "  function create() {}\n"), ["create"]);
         assert.deepEqual(declaredNames(js, "/* set up the room */ function create() {}\n"), ["create"]);
         assert.deepEqual(declaredNames(js, "function helper() {\n  function update() {}\n}\nfunction create() {}\n"), ["helper", "create"]);
+    });
+
+    test("declarations that share a line are all found", () => {
+        const js = roomScriptOf("javascript1");
+        assert.deepEqual(declaredNames(js, "function other() {\n} function create() {}\n"), ["other", "create"]);
+        assert.deepEqual(declaredNames(js, "function preload() {} function create() { /* draw */ }\n"), ["preload", "create"]);
+        assert.deepEqual(declaredNames(js, "const x = 1; function create() {}\n"), ["x", "create"]);
+        assert.deepEqual(declaredNames(roomScriptOf("python1"), "x = 1; create = 2\n"), ["x", "create"]);
     });
 
     test("Python finds a function in the first column only", () => {
