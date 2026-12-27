@@ -42,5 +42,9 @@
     "tslib": "^2.8.1",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.65.0"
+  },
+  "resolutions": {
+    "node-gyp": "^13.2.0",
+    "serialize-javascript": "^7.1.3"
   }
 }
