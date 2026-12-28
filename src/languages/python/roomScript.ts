@@ -37,6 +37,6 @@ def create():
     add(text_repos)
 
 def update():
-    pass
+    return None
 `
 };
