@@ -27,6 +27,12 @@ interface IEvaluatorDefinition {
      */
     readonly plugin?: string;
 
+    /**
+     * Whether the user can type entries in the REPL after running a program with this evaluator. A host
+     * that gets `false` offers no REPL input, and still shows the output. Default: `true`.
+     */
+    readonly replInput?: boolean;
+
     /** Welcome/introduction text shown in the playground when this evaluator is selected. Supports markdown. */
     readonly welcome?: string;
 }

@@ -79,7 +79,7 @@ and add the definition to the `languages` array in `src/languages.ts`.
 
 Evaluator definitions should follow the `IEvaluatorDefinition` interface.
 
-Evaluators consist of an ID, a name, a URL to the evaluator's entrypoint file, an array of its capabilities, and optionally the plugin (an id in `plugins`) whose side-content tab presents what it computes, as the Stepper's does. A host hides such an evaluator from the evaluator dropdown and selects it when the user opens the plugin's tab.
+Evaluators consist of an ID, a name, a URL to the evaluator's entrypoint file, an array of its capabilities, and optionally the plugin (an id in `plugins`) whose side-content tab presents what it computes, as the Stepper's does. A host hides such an evaluator from the evaluator dropdown and selects it when the user opens the plugin's tab. An evaluator that keeps nothing between runs and entries has `replInput: false`, and a host then offers no REPL input for it.
 
 ## Plugin definitions
 
