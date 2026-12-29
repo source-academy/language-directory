@@ -1,4 +1,5 @@
 import { cLanguage } from "./languages/c";
+import { goLanguage } from "./languages/go";
 import { javaLanguage } from "./languages/java";
 import { javascriptLanguage } from "./languages/javascript";
 import { ocamlLanguage } from "./languages/ocaml";
@@ -14,6 +15,7 @@ export const languages: ILanguageDefinition[] = [
     javaLanguage,
     ocamlLanguage,
     cLanguage,
+    goLanguage,
 ];
 
 export const languageMap: Map<string, ILanguageDefinition> = /*#__PURE__*/ generateLanguageMap(languages);
