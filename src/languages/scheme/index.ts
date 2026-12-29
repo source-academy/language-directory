@@ -10,6 +10,7 @@ const schemeEvaluator: IEvaluatorDefinition = {
 export const schemeLanguage: ILanguageDefinition = {
     id: "scheme",
     name: "Scheme",
+    textbook: { url: "https://sicp.sourceacademy.org/json_scm/", name: "SICP", route: "/sicp", titleImageUrl: "https://sicp.sourceacademy.org/sicp.png", chapters: ["1", "2", "3", "4", "5"] },
     editorConfig: { aceMode: "scheme" },
     evaluators: [schemeEvaluator],
     defaultFileExtension: "scm",
