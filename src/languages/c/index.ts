@@ -31,8 +31,7 @@ export const cLanguage: ILanguageDefinition = {
     defaultProgram: `// Type your program in here!
 
 int main() {
-    print(42);
-    return 0;
+    return 42;
 }
 `,
     welcome: `Welcome to the Source Academy playground!
