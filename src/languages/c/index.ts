@@ -1,0 +1,33 @@
+import { IEvaluatorDefinition, ILanguageDefinition } from "../../types";
+
+const cInterpreter: IEvaluatorDefinition = {
+    id: "cInterpreter",
+    name: "Interpreter",
+    path: "https://source-academy.github.io/c-slang/CEvaluator.js",
+    capabilities: [],
+    // every run is a whole program
+    replInput: false,
+    welcome: `You have chosen the **Interpreter** evaluator for C, which runs your program one step at a time in your browser and explains memory errors. See [c-slang](https://github.com/source-academy/c-slang/tree/main/c-interpreter).`
+};
+
+export const cLanguage: ILanguageDefinition = {
+    id: "c",
+    name: "C",
+    editorConfig: { aceMode: "c_cpp" },
+    evaluators: [cInterpreter],
+    // Local #include is not supported.
+    foldersEnabled: false,
+    defaultFileExtension: "c",
+    defaultProgram: `// Type your program in here!
+
+int main() {
+    print(42);
+    return 0;
+}
+`,
+    welcome: `Welcome to the Source Academy playground!
+
+A subset of [C17](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2176.pdf) runs here. Each run executes a whole program, starting at \`main\`.
+
+There is **no \`printf\` or \`scanf\`**. Use \`print(x)\`, which is not part of C: it shows a number, or a string in quotation marks, on a line of its own. Programs cannot read input.`
+};
