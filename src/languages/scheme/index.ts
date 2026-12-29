@@ -2,10 +2,10 @@ import { IEvaluatorDefinition, ILanguageDefinition } from "../../types";
 
 const evaluator = (id: string, file: string, language: string): IEvaluatorDefinition => ({
     id,
-    name: "Default",
+    name: "Interpreter",
     path: `https://source-academy.github.io/scm-slang/${file}.js`,
     capabilities: [],
-    welcome: `You have chosen the **Default** evaluator for ${language}, which runs your program with [scm-slang](https://github.com/source-academy/scm-slang), an interpreter written in TypeScript, directly in your browser.`,
+    welcome: `You have chosen the **Interpreter** evaluator for ${language}, which runs your program with [scm-slang](https://github.com/source-academy/scm-slang), an interpreter written in TypeScript, directly in your browser.`,
 });
 
 const chapterWelcome = (chapter: number, chapters: string[]): string => {
