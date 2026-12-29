@@ -7,7 +7,7 @@ const cInterpreter: IEvaluatorDefinition = {
     capabilities: [],
     // every run is a whole program
     replInput: false,
-    welcome: `You have chosen the **Interpreter** evaluator for C, which executes your program directly in your browser, without compiling it, and explains memory errors. See [c-interpreter](https://github.com/source-academy/c-slang/tree/main/c-interpreter).`
+    welcome: `You have chosen the **Interpreter** evaluator for C, an interpreter written in TypeScript that executes your program directly in your browser, without compiling it, and explains memory errors. See [c-interpreter](https://github.com/source-academy/c-slang/tree/main/c-interpreter).\n\nThere is **no \`printf\` or \`scanf\`**. Use \`print(x)\` to show a value. It is not part of C, and is meant for debugging: each value goes on a line of its own, and a string is shown in quotation marks. Programs cannot read input.`
 };
 
 const cCompiler: IEvaluatorDefinition = {
@@ -36,7 +36,5 @@ int main() {
 `,
     welcome: `Welcome to the Source Academy playground!
 
-A subset of [C17](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2176.pdf) runs here. Each run executes a whole program, starting at \`main\`.
-
-There is **no \`printf\` or \`scanf\`**. With the Interpreter, which is selected by default, use \`print(x)\` to show a value. It is not part of C, and is meant for debugging: each value goes on a line of its own, and a string is shown in quotation marks. C-to-WASM prints differently; its introduction says how. Programs cannot read input.`
+A subset of [C17](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2176.pdf) runs here. Each run executes a whole program, starting at \`main\`.`
 };
