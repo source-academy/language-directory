@@ -1,11 +1,19 @@
 import { IEvaluatorDefinition, ILanguageDefinition } from "../../types";
 
-const evaluator = (id: string, file: string): IEvaluatorDefinition => ({
+const evaluator = (id: string, file: string, language: string): IEvaluatorDefinition => ({
     id,
-    name: "Default",
+    name: "scm-CSE",
     path: `https://source-academy.github.io/scm-slang/${file}.js`,
     capabilities: [],
+    welcome: `You have chosen the **scm-CSE** evaluator for ${language}, which runs your program on the CSE machine of [scm-slang](https://github.com/source-academy/scm-slang), an interpreter written in TypeScript, directly in your browser.`,
 });
+
+const chapterWelcome = (chapter: number, chapters: string[]): string => {
+    const sections = chapters.map(c => `[**SICP §${c}**](https://sourceacademy.org/sicp/${c})`).join(" and ");
+    return `Welcome to the Source Academy playground!
+
+The book [_Structure and Interpretation of Computer Programs_](https://sourceacademy.org/sicp/) uses Scheme sublanguages that match the textbook chapters. You have chosen **Scheme §${chapter}**, matching ${sections}.`;
+};
 
 // Scheme §1 to §4 are the languages of the chapters of SICP; §4 is also that of chapter 5
 const chapterLanguage = (chapter: number, chapters: string[]): ILanguageDefinition => ({
@@ -13,18 +21,22 @@ const chapterLanguage = (chapter: number, chapters: string[]): ILanguageDefiniti
     name: `Scheme §${chapter}`,
     textbook: { url: "https://sicp.sourceacademy.org/json_scm/", name: "SICP", route: "/sicp", titleImageUrl: "https://sicp.sourceacademy.org/sicp.png", chapters },
     editorConfig: { aceMode: "scheme" },
-    evaluators: [evaluator(`scheme${chapter}Default`, `scm-slang-evaluator-${chapter}`)],
+    evaluators: [evaluator(`scheme${chapter}Default`, `scm-slang-evaluator-${chapter}`, `Scheme §${chapter}`)],
     defaultFileExtension: "scm",
     defaultProgram: ";; Type your program in here!\n\n",
+    welcome: chapterWelcome(chapter, chapters),
 });
 
 const schemeFullLanguage: ILanguageDefinition = {
     id: "scheme",
     name: "Scheme",
     editorConfig: { aceMode: "scheme" },
-    evaluators: [evaluator("schemeDefault", "scm-slang-evaluator")],
+    evaluators: [evaluator("schemeDefault", "scm-slang-evaluator", "Scheme")],
     defaultFileExtension: "scm",
     defaultProgram: ";; Type your program in here!\n\n",
+    welcome: `Welcome to the Source Academy playground!
+
+This language is [**Scheme**](https://www.scheme.org/), without the restrictions of the chapter languages. The book [_Structure and Interpretation of Computer Programs_](https://sourceacademy.org/sicp/) uses sublanguages of Scheme (Scheme §1 to §4), which you can choose instead.`,
 };
 
 export const schemeLanguage: ILanguageDefinition[] = [
