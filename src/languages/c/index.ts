@@ -29,5 +29,5 @@ int main() {
 
 A subset of [C17](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2176.pdf) runs here. Each run executes a whole program, starting at \`main\`.
 
-There is **no \`printf\` or \`scanf\`**. Use \`print(x)\`, which is not part of C: it shows a number, or a string in quotation marks, on a line of its own. Programs cannot read input.`
+There is **no \`printf\` or \`scanf\`**. To show a value, use \`print(x)\`. It is not part of C, and is meant for debugging: each value goes on a line of its own, and a string is shown in quotation marks. Programs cannot read input.`
 };
