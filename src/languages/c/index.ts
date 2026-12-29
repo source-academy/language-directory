@@ -7,7 +7,7 @@ const cInterpreter: IEvaluatorDefinition = {
     capabilities: [],
     // every run is a whole program
     replInput: false,
-    welcome: `You have chosen the **Interpreter** evaluator for C, which runs your program one step at a time in your browser and explains memory errors. See [c-slang](https://github.com/source-academy/c-slang/tree/main/c-interpreter).`
+    welcome: `You have chosen the **Interpreter** evaluator for C, which executes your program directly in your browser, without compiling it, and explains memory errors. See [c-interpreter](https://github.com/source-academy/c-slang/tree/main/c-interpreter).`
 };
 
 export const cLanguage: ILanguageDefinition = {
