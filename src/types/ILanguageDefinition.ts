@@ -43,6 +43,8 @@ interface ILanguageDefinition {
         readonly route: string;
         /** URL of the textbook's title/cover image. */
         readonly titleImageUrl?: string;
+        /** Whether the textbook offers the chatbot of the frontend, whose answers are about SICP JS. */
+        readonly chatbot?: boolean;
         /**
          * The chapters of the textbook (as the textbook numbers them, e.g. `"3"` for chapter 3) that are
          * written in this language: a snippet in one of them runs in this language. At most one language
