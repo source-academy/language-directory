@@ -17,7 +17,7 @@ const cCompiler: IEvaluatorDefinition = {
     capabilities: [],
     // every run is a whole program
     replInput: false,
-    welcome: `You have chosen the **C-to-WASM** evaluator for C, which compiles your program to WebAssembly and runs it in your browser. See [ctowasm](https://github.com/source-academy/c-slang/tree/main/ctowasm).\n\nIt has no \`print\`. Include \`<source_stdlib>\` and call a function for the type of the value, such as \`print_int(x)\` or \`print_string(s)\`.`
+    welcome: `You have chosen the **C-to-WASM** evaluator for C, a compiler written in TypeScript that compiles your program to WebAssembly and runs it in your browser. See [ctowasm](https://github.com/source-academy/c-slang/tree/main/ctowasm).\n\nThere is **no \`printf\` or \`scanf\`**. To show a value, include \`<source_stdlib>\` and call the function for its type, such as \`print_int(x)\` or \`print_string(s)\`. Programs cannot read input.`
 };
 
 export const cLanguage: ILanguageDefinition = {
