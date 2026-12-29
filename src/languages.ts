@@ -10,7 +10,7 @@ import { generateLanguageMap } from "./util";
 export const languages: ILanguageDefinition[] = [
     ...pythonLanguage,
     ...javascriptLanguage,
-    schemeLanguage,
+    ...schemeLanguage,
     javaLanguage,
     ocamlLanguage,
     cLanguage,
