@@ -11,6 +11,7 @@ const pythonFullPyodide: IEvaluatorDefinition = {
 export const pythonFullLanguage: ILanguageDefinition = {
     id: "pythonFull",
     name: "Python",
+    specificationUrl: "https://docs.python.org/3/reference/",
     editorConfig: { aceMode: "python" },
     evaluators: [
         pythonFullPyodide

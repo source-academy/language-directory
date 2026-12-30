@@ -54,6 +54,13 @@ describe("the identifiers", () => {
     });
 });
 
+describe("the specifications", () => {
+    test("every language links its specification", () => {
+        const missing = languages.filter(language => !language.specificationUrl?.startsWith("https://")).map(language => language.id);
+        assert.deepEqual(missing, []);
+    });
+});
+
 describe("the published files", () => {
     test("directory.json is the languages", () => {
         assert.deepEqual(JSON.parse(readFileSync(resolve(dist, "directory.json"), "utf8")), JSON.parse(JSON.stringify(languages)));
