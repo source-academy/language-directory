@@ -44,5 +44,5 @@ export const python4TypedLanguage: ILanguageDefinition = {
 
 You have chosen [**Python §4 Typed**](https://docs.sourceacademy.org/python/python_4_typed/): [Python §4](https://docs.sourceacademy.org/python/python_4/) with type annotations, which are checked before your program runs, using [Pyright](https://github.com/microsoft/pyright). Every function says the types of its parameters and of its result, \`Pair\`, \`LList\` and \`Stream\` are the types of pairs, linked lists and streams, and a function that works for any type has a type parameter, as in \`def identity[A](a: A) -> A\`. Read the [Python Style Guide](https://docs.sourceacademy.org/python/python_styleguide.pdf) for how to lay out your programs.
 
-In the editor, three [shortcuts for names](https://docs.sourceacademy.org/python/python_editor_shortcuts.pdf) bring you to a declaration, modify all occurrences of a name, and highlight a scope.`
+In the editor, put the cursor on a name: **Ctrl-B** brings you to its declaration, **Ctrl-M** selects all its occurrences so that you can rename it, and **Ctrl-Shift-H** highlights its scope (on a Mac, use Command instead of Ctrl). [More about these shortcuts](https://docs.sourceacademy.org/python/python_editor_shortcuts.pdf).`
 };

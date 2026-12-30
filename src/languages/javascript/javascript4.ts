@@ -35,5 +35,5 @@ export const javascript4Language: ILanguageDefinition = {
 
 The book [_Structure and Interpretation of Computer Programs, JavaScript Edition_](https://sourceacademy.org/sicpjs/) uses restricted [JavaScript sublanguages](https://docs.sourceacademy.org/javascript/). You have chosen **JavaScript §4**, matching SICP JS §4.
 
-In the editor, three [shortcuts for names](https://docs.sourceacademy.org/javascript/javascript_editor_shortcuts.pdf) bring you to a declaration, modify all occurrences of a name, and highlight a scope.`
+In the editor, put the cursor on a name: **Ctrl-B** brings you to its declaration, **Ctrl-M** selects all its occurrences so that you can rename it, and **Ctrl-Shift-H** highlights its scope (on a Mac, use Command instead of Ctrl). [More about these shortcuts](https://docs.sourceacademy.org/javascript/javascript_editor_shortcuts.pdf).`
 };
