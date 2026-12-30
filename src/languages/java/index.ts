@@ -8,9 +8,12 @@ const javaDefault: IEvaluatorDefinition = {
     welcome: `You have chosen the **Default** evaluator for Java, which compiles your program to JVM bytecode with [java-slang](https://github.com/source-academy/java-slang) and runs it on a JVM implemented in TypeScript, entirely in your browser.\n\nExecution starts from the \`main\` method of the class named \`Main\`.`
 };
 
+const specificationUrl = "https://docs.oracle.com/javase/specs/jls/se8/html/index.html";
+
 export const javaLanguage: ILanguageDefinition = {
     id: "java",
     name: "Java",
+    specificationUrl,
     editorConfig: { aceMode: "java" },
     evaluators: [
         javaDefault
@@ -29,5 +32,5 @@ public class Main {
 `,
     welcome: `Welcome to the Source Academy playground!
 
-A subset of the [Java 8 language](https://docs.oracle.com/javase/specs/jls/se8/html/index.html) is used here, allowing for single-file programs with multiple features, which are specified in the [README](https://github.com/source-academy/java-slang).`
+A subset of the [Java 8 language](${specificationUrl}) is used here, allowing for single-file programs with multiple features, which are specified in the [README](https://github.com/source-academy/java-slang).`
 };

@@ -67,6 +67,11 @@ language that is not the language of a chapter (such as Python §4 Typed, an ext
 the field out. `getLanguageOfTextbookChapter(languages, route, chapter)` finds the language of a
 chapter.
 
+The `specificationUrl` field links the document that defines the language: for the JavaScript,
+Python and Scheme sublanguages, Source Academy's own specification on
+[docs.sourceacademy.org](https://docs.sourceacademy.org), and otherwise the official reference of
+the language. It is meant to be opened as a link, not framed.
+
 The optional `documentation` field sets the pages shown in the frontend's Documentation tab:
 `languageUrl` for the language's own documentation, and `modulesUrl` for its modules documentation.
 A language without `documentation` has no Documentation tab, and one without `modulesUrl` has no

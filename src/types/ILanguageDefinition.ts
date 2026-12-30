@@ -65,6 +65,13 @@ interface ILanguageDefinition {
         readonly modulesUrl?: string;
     };
 
+    /**
+     * URL of the document that defines the language: Source Academy's specification of a
+     * sublanguage, or otherwise the official reference of the language (which may describe more than
+     * the evaluators implement). Meant to be opened as a link, not framed.
+     */
+    readonly specificationUrl?: string;
+
     /** Welcome/introduction text shown in the playground when this language is selected. Supports markdown. */
     readonly welcome?: string;
 

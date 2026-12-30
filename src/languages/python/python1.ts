@@ -44,6 +44,7 @@ const python1CPython: IEvaluatorDefinition = {
 export const python1Language: ILanguageDefinition = {
     id: "python1",
     name: "Python §1",
+    specificationUrl: "https://docs.sourceacademy.org/python/python_1.pdf",
     textbook: { url: "https://sicp.sourceacademy.org/json_py/", name: "SICPy", route: "/sicpy", titleImageUrl: "https://source-academy.github.io/sicp/sicpy.png", chapters: ["1"] },
     documentation: { languageUrl: "https://docs.sourceacademy.org/python/python_1/" },
     editorConfig: { aceMode: "python" },

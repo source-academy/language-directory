@@ -22,6 +22,7 @@ export const javascript4Language: ILanguageDefinition = {
     id: "javascript4",
     legacyIds: ["source4"],
     name: "JavaScript §4",
+    specificationUrl: "https://docs.sourceacademy.org/javascript/javascript_4.pdf",
     textbook: { url: "https://sicp.sourceacademy.org/json/", name: "SICP JS", route: "/sicpjs", chatbot: true, titleImageUrl: "https://source-academy.github.io/sicp/sicpjs.png", chapters: ["4", "5"] },
     documentation: { languageUrl: "https://docs.sourceacademy.org/javascript/javascript_4/" },
     editorConfig: { aceMode: "javascript" },
