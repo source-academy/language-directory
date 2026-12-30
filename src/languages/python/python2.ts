@@ -61,5 +61,5 @@ export const python2Language: ILanguageDefinition = {
 
 The book [_Structure and Interpretation of Computer Programs, Python Edition_](https://sourceacademy.org/sicpy/) uses Python sublanguages that match the textbook chapters. You have chosen [**Python §2**](https://docs.sourceacademy.org/python/python_2/), matching [**SICPy §2**](https://sourceacademy.org/sicpy/2). Read the [Python Style Guide](https://docs.sourceacademy.org/python/python_styleguide.pdf) for how to lay out your programs.
 
-In the editor, three [shortcuts for names](https://docs.sourceacademy.org/python/python_editor_shortcuts.pdf) bring you to a declaration, modify all occurrences of a name, and highlight a scope.`
+In the editor, put the cursor on a name: **Ctrl-B** brings you to its declaration, **Ctrl-M** selects all its occurrences so that you can rename it, and **Ctrl-Shift-H** highlights its scope (on a Mac, use Command instead of Ctrl). [More about these shortcuts](https://docs.sourceacademy.org/python/python_editor_shortcuts.pdf).`
 };
