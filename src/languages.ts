@@ -1,12 +1,15 @@
 import { cLanguage } from "./languages/c";
 import { javaLanguage } from "./languages/java";
 import { javascriptLanguage } from "./languages/javascript";
+import { javascriptFullLanguage } from "./languages/javascript/javascriptFull";
 import { ocamlLanguage } from "./languages/ocaml";
 import { pythonLanguage } from "./languages/python";
 import { schemeLanguage } from "./languages/scheme";
 import { ILanguageDefinition } from "./types";
 import { generateLanguageMap } from "./util";
 
+// An assessment stores its language as the position in this list, so a new language goes at the
+// end: inserting one changes the language of existing assessments.
 export const languages: ILanguageDefinition[] = [
     ...pythonLanguage,
     ...javascriptLanguage,
@@ -14,6 +17,7 @@ export const languages: ILanguageDefinition[] = [
     javaLanguage,
     ocamlLanguage,
     cLanguage,
+    javascriptFullLanguage,
 ];
 
 export const languageMap: Map<string, ILanguageDefinition> = /*#__PURE__*/ generateLanguageMap(languages);
