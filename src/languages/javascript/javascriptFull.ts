@@ -5,7 +5,7 @@ const javascriptFullJs: IEvaluatorDefinition = {
     name: "JavaScript",
     path: "https://source-academy.github.io/js-slang/FullJSEvaluator.js",
     capabilities: [],
-    welcome: `You have chosen the **JavaScript** evaluator, which runs your program on the browser's own JavaScript engine. The SICP JS library is preloaded: all functions of [**JavaScript §4**](https://docs.sourceacademy.org/javascript/javascript_4/) are predeclared. Use \`display\` to show a value: \`console.log\` writes to the browser's developer console. \`await\` works inside an \`async\` function, not at the top level.`
+    welcome: `You have chosen the **JavaScript** evaluator, which runs your program on the browser's own JavaScript engine. The SICP JS library is preloaded: all functions of [**JavaScript §4**](https://docs.sourceacademy.org/javascript/javascript_4/) are predeclared. Use \`display\` to show a value: \`console.log\` writes to the browser's developer console. Source Academy's own modules (e.g. Runes) can be imported with \`import\`; their functions answer asynchronously, so write \`await\` before a call, as in \`await show(heart);\`.`
 };
 
 export const javascriptFullLanguage: ILanguageDefinition = {
