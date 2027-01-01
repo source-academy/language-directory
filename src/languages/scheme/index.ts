@@ -17,19 +17,37 @@ const chapterWelcome = (chapter: number, chapters: string[]): string => {
 The book [_Structure and Interpretation of Computer Programs_](https://sourceacademy.org/sicp/) uses Scheme sublanguages that match the textbook chapters. You have chosen [**Scheme §${chapter}**](${specification(`scheme_${chapter}`)}), matching ${sections}.`;
 };
 
+const sicp = { url: "https://sicp.sourceacademy.org/json_scm/", name: "SICP", route: "/sicp", titleImageUrl: "https://sicp.sourceacademy.org/sicp.png" };
+
 // Scheme §1 to §4 are the languages of the chapters of SICP; §4 is also that of chapter 5
 const chapterLanguage = (chapter: number, chapters: string[]): ILanguageDefinition => ({
     id: `scheme${chapter}`,
     name: `Scheme §${chapter}`,
     documentation: { languageUrl: specification(`scheme_${chapter}`) },
     specificationUrl: specification(`scheme_${chapter}`),
-    textbook: { url: "https://sicp.sourceacademy.org/json_scm/", name: "SICP", route: "/sicp", titleImageUrl: "https://sicp.sourceacademy.org/sicp.png", chapters },
+    textbook: { ...sicp, chapters },
     editorConfig: { aceMode: "scheme" },
     evaluators: [evaluator(`scheme${chapter}Default`, `scm-slang-evaluator-${chapter}`, `Scheme §${chapter}`)],
     defaultFileExtension: "scm",
     defaultProgram: ";; Type your program in here!\n\n",
     welcome: chapterWelcome(chapter, chapters),
 });
+
+// Scheme §3 with threads. It is not the language of a chapter of SICP: section 3.4 alone uses it.
+export const scheme3ConcurrentLanguage: ILanguageDefinition = {
+    id: "scheme3Concurrent",
+    name: "Scheme §3 Concurrent",
+    documentation: { languageUrl: specification("scheme_3_concurrent") },
+    specificationUrl: specification("scheme_3_concurrent"),
+    textbook: sicp,
+    editorConfig: { aceMode: "scheme" },
+    evaluators: [evaluator("scheme3ConcurrentDefault", "scm-slang-evaluator-3-concurrent", "Scheme §3 Concurrent")],
+    defaultFileExtension: "scm",
+    defaultProgram: ";; Type your program in here!\n\n",
+    welcome: `Welcome to the Source Academy playground!
+
+You have chosen [**Scheme §3 Concurrent**](${specification("scheme_3_concurrent")}): Scheme §3 with threads, for [**SICP §3.4**](https://sourceacademy.org/sicp/3.4). \`parallel-execute\` runs procedures in threads that take turns, so that a program can give another result when you run it again.`,
+};
 
 const schemeFullLanguage: ILanguageDefinition = {
     id: "scheme",
