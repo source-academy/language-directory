@@ -34,7 +34,7 @@ const chapterLanguage = (chapter: number, chapters: string[]): ILanguageDefiniti
 });
 
 // Scheme §3 with threads. It is not the language of a chapter of SICP: section 3.4 alone uses it.
-const scheme3ConcurrentLanguage: ILanguageDefinition = {
+export const scheme3ConcurrentLanguage: ILanguageDefinition = {
     id: "scheme3Concurrent",
     name: "Scheme §3 Concurrent",
     documentation: { languageUrl: specification("scheme_3_concurrent") },
@@ -67,7 +67,6 @@ export const schemeLanguage: ILanguageDefinition[] = [
     chapterLanguage(1, ["1"]),
     chapterLanguage(2, ["2"]),
     chapterLanguage(3, ["3"]),
-    scheme3ConcurrentLanguage,
     chapterLanguage(4, ["4", "5"]),
     schemeFullLanguage,
 ];
