@@ -4,6 +4,7 @@ import { javascriptLanguage } from "./languages/javascript";
 import { javascriptFullLanguage } from "./languages/javascript/javascriptFull";
 import { ocamlLanguage } from "./languages/ocaml";
 import { pythonLanguage } from "./languages/python";
+import { python3ConcurrentLanguage } from "./languages/python/python3Concurrent";
 import { scheme3ConcurrentLanguage, schemeLanguage } from "./languages/scheme";
 import { ILanguageDefinition } from "./types";
 import { generateLanguageMap } from "./util";
@@ -19,6 +20,7 @@ export const languages: ILanguageDefinition[] = [
     cLanguage,
     javascriptFullLanguage,
     scheme3ConcurrentLanguage,
+    python3ConcurrentLanguage,
 ];
 
 export const languageMap: Map<string, ILanguageDefinition> = /*#__PURE__*/ generateLanguageMap(languages);
